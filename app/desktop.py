@@ -170,7 +170,7 @@ def run_desktop(data_dir: Path, token: str) -> None:
                 server_errors.append(exc)
                 logger.exception("The local server stopped unexpectedly")
 
-        server_thread = threading.Thread(target=serve, name="pgn-local-server", daemon=True)
+        server_thread = threading.Thread(target=serve, name="ChessGameDownloader-local-server", daemon=True)
         server_thread.start()
         deadline = time.monotonic() + 20
         while not server.started:

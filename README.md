@@ -4,19 +4,19 @@ A local Windows GUI for the existing **pgn-downloader** engine. Download public 
 
 ## Get started on Windows
 
-Download the ready-to-run Windows x64 app from [Releases](https://github.com/codeguy-jv2080/ChessGameDownloader/releases/latest). Choose **ChessGameDownloader-v1.0.0-Windows-x64.zip** under Assets. The **Source code** downloads and **Code > Download ZIP** contain the source project; use the source instructions below for those.
+For the Windows x64 app, use the **ChessGameDownloader** ZIP under **Releases → Assets**. If you downloaded **Source code** or used **Code → Download ZIP**, follow [Run from source](#run-from-source) or [Build the Windows executable](#build-and-launch-the-windows-executable).
 
 Microsoft Edge WebView2 Runtime and .NET Framework 4.6.2 or newer must be available on Windows to run the desktop app. The runtime preflight reports missing components without changing your system.
 
 ### Download and launch the Windows app
 
-1. Download **ChessGameDownloader-v1.0.0-Windows-x64.zip** from the release page.
+1. Download the Windows x64 ZIP and its `SHA256SUMS.txt` checksum from the same release.
 2. Right-click the ZIP, choose **Extract All**, and open the extracted `ChessGameDownloader` folder.
 3. Double-click **ChessGameDownloader.exe**. Keep its `_internal` folder alongside it. Python installation and source setup are not required for this download.
 
-The release includes a `SHA256SUMS.txt` file. To verify the downloaded ZIP, run `Get-FileHash .\ChessGameDownloader-v1.0.0-Windows-x64.zip -Algorithm SHA256` in PowerShell from your download folder and compare the result with that file.
+To check the ZIP in PowerShell, open the download folder and run `Get-FileHash .\ChessGameDownloader-v1.0.0-Windows-x64.zip -Algorithm SHA256`, using the filename you downloaded. Compare the result with `SHA256SUMS.txt`.
 
-The app creates its settings and empty download history in your Windows user profile on first use. The ZIP does not include saved usernames, preferences, or games. Existing local settings and history are retained when updating. The executable is unsigned; see [Windows security](#windows-security).
+On first use, ChessGameDownloader starts with default settings and an empty history in `%LOCALAPPDATA%\ChessGameDownloader`. It does not import data from other folders. The executable is unsigned; see [Windows security](#windows-security).
 
 ### Run from source
 

@@ -28,8 +28,8 @@
 
   try {
     const params = new URLSearchParams(location.hash.slice(1));
-    token = params.get("token") || sessionStorage.getItem("pgn-app-token") || "";
-    if (token) sessionStorage.setItem("pgn-app-token", token);
+    token = params.get("token") || sessionStorage.getItem("ChessGameDownloader-token") || "";
+    if (token) sessionStorage.setItem("ChessGameDownloader-token", token);
     if (params.has("token")) history.replaceState(null, "", location.pathname + location.search);
   } catch (_) {
     token = new URLSearchParams(location.hash.slice(1)).get("token") || "";

@@ -1,6 +1,6 @@
-# Inspection and implementation plan
+# ChessGameDownloader implementation plan
 
-The plan below was shown in the conversation before implementation began.
+ChessGameDownloader is a local Windows interface for the pgn-downloader engine.
 
 ## Inspected projects
 
@@ -22,11 +22,11 @@ The approved task is to build the GUI in this folder. These new files implement 
 
 ```text
 main.py                           Desktop/headless entry point
-Start ChessGameDownloader.vbs         Double-click launcher without a console
+Start ChessGameDownloader.vbs      Double-click launcher without a console
 setup.bat, build.bat               Source setup and executable build
 requirements.txt                  Runtime dependencies
 requirements-dev.txt              Test/build dependencies
-ChessGameDownloader.spec              Windows executable packaging
+ChessGameDownloader.spec           Windows executable packaging
 README.md, PLAN.md                 Usage and inspection record
 THIRD_PARTY_NOTICES.md, LICENSE    Source provenance and licenses
 .gitignore
@@ -53,7 +53,7 @@ Generated artifacts are isolated in `.venv`, `build`, `dist`, and `.test-data`. 
 
 The app runs FastAPI on `127.0.0.1`, presents local HTML/CSS/JavaScript in a native Windows WebView2 window, and keeps preferences/history in `%LOCALAPPDATA%\ChessGameDownloader\app.sqlite3`. The downloader remains the backend. No cloud service, CDN, account, or hosted server is needed for the app. Downloading games necessarily contacts the selected chess site.
 
-1. No migration is needed for this first version. Never scan, move, replace, or auto-import preexisting PGNs.
+1. ChessGameDownloader starts with its own empty data store. No other data folder is read or migrated. Never scan, move, replace, or auto-import preexisting PGNs.
 2. New PGNs go to the chosen output folder; an existing destination is always rejected.
 3. Workers write unique `.pgn.part` files in the data folder. Completed files are copied to a unique temporary file on the destination volume and atomically published without replacing another file.
 4. Cancellation/failure retains the staging file and marks history accordingly. On restart, unfinished jobs become `interrupted`; they do not restart or become completed automatically.

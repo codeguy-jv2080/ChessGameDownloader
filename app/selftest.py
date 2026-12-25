@@ -66,7 +66,7 @@ def run(data_dir: Path, report: Path) -> bool:
                 return exc.code, exc.read()
 
         status, html = fetch("/")
-        assert status == 200 and b"PGN" in html
+        assert status == 200 and b"<title>ChessGameDownloader</title>" in html
         assert fetch("/static/app.js")[0] == 200
         assert fetch("/static/styles.css")[0] == 200
         checks.append("Bundled HTML, CSS and JavaScript served over loopback")

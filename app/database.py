@@ -21,7 +21,7 @@ class Database:
         with self.connect() as db:
             version = db.execute("PRAGMA user_version").fetchone()[0]
             if version > self.VERSION:
-                raise RuntimeError("This data was created by a newer ChessGameDownloader. Please use that version.")
+                raise RuntimeError("This data was created by a newer version of ChessGameDownloader. Please use that version.")
             if version < self.VERSION and self.path.stat().st_size:
                 stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
                 with sqlite3.connect(directory / f"app-before-v{self.VERSION}-{stamp}.sqlite3") as backup:

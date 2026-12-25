@@ -147,7 +147,7 @@ def test_newer_database_schema_is_rejected_without_changes(tmp_path):
     original_bytes = database_path.read_bytes()
     original_files = {path.name for path in tmp_path.iterdir()}
 
-    with pytest.raises(RuntimeError, match="newer ChessGameDownloader"):
+    with pytest.raises(RuntimeError, match="newer version of ChessGameDownloader"):
         Database(tmp_path)
 
     assert database_path.read_bytes() == original_bytes
